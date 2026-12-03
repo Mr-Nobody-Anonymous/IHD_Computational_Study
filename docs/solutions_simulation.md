@@ -36,8 +36,9 @@ python run_solutions.py evaluate \
 
 # full run: 6 populations x 337 regimens x 3 modes -> results/solutions/
 python run_solutions.py simulate
+python run_solutions.py solve                    # exhaustive cure search, default results/solution_search/
 
-pytest -q                                        # 647 tests
+pytest -q                                        # 1,415 tests
 pytest --cov=ihd_solutions --cov-report=term-missing
 ruff check src tests run_solutions.py && ruff format --check src tests run_solutions.py
 ```
@@ -289,7 +290,7 @@ How to read this honestly:
 
 ## 7. Testing
 
-647 tests, 98.5 % statement coverage of `ihd_solutions`, ~10 s wall clock.
+1,415 tests; runtime and coverage are reported by CI.
 
 | File | Focus |
 | --- | --- |

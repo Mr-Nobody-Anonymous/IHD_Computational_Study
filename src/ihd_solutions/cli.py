@@ -197,6 +197,25 @@ def build_parser() -> argparse.ArgumentParser:
     )
     candidates.add_argument("--output-dir", type=Path, default=Path("results/candidates"))
 
+    solve = subparsers.add_parser(
+        "solve",
+        help="exhaustive search for any regimen satisfying all five cure criteria",
+    )
+    solve.add_argument("--output-dir", type=Path, default=Path("results/solution_search"))
+    solve.add_argument("--populations", nargs="+", default=None)
+    solve.add_argument(
+        "--modes", nargs="+", choices=[mode.value for mode in CreditMode], default=None
+    )
+    solve.add_argument("--max-optional", type=int, default=2)
+    solve.add_argument("--max-components", type=int, default=None)
+    solve.add_argument("--horizon-years", type=float, default=5.0)
+    solve.add_argument("--step-days", type=float, default=30.0)
+    solve.add_argument(
+        "--full-scores",
+        action="store_true",
+        help="also write the complete regimen x population x mode score table",
+    )
+
     subparsers.add_parser(
         "estimands", help="list registered planning estimands and explicit blockers"
     )
@@ -219,6 +238,30 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _dispatch(args: argparse.Namespace) -> int:
+    if args.command == "solve":
+        from ihd_solutions.solution_search import run_solution_study
+
+        modes = (
+            tuple(CreditMode(mode) for mode in args.modes)
+            if args.modes
+            else (CreditMode.STRICT, CreditMode.SURROGATE, CreditMode.EXPLORATORY)
+        )
+        summary = run_solution_study(
+            args.output_dir,
+            population_ids=tuple(args.populations) if args.populations else None,
+            modes=modes,
+            max_optional=args.max_optional,
+            horizon_years=args.horizon_years,
+            step_days=args.step_days,
+            max_components=args.max_components,
+            include_full_scores=args.full_scores,
+        )
+        print(summary["disclaimer"])
+        print()
+        print(summary["report"])
+        print(f"Wrote {summary['outputs']} artefacts to {summary['output_dir']}")
+        return 0
+
     if args.command == "candidates":
         from ihd_solutions.candidates import write_candidate_report
 

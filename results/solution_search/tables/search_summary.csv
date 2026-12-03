@@ -1,0 +1,4 @@
+mode,regimens,populations,scores_evaluated,max_criteria_met,regimens_at_max,populations_at_max,cures,max_burden_reversal,max_myocardial_restoration,max_risk_normalisation,max_randomised_proof,status
+exploratory,1007,17,17119,2,114,15,0,0.6,0.5,1.0,1.0,exhaustive_solution_search_scenario_not_evidence
+strict,1007,17,17119,1,1568,17,0,0.6,0.5,0.7400724121691835,1.0,exhaustive_solution_search_scenario_not_evidence
+surrogate,1007,17,17119,2,6,1,0,0.6,0.5,0.8548504661251399,1.0,exhaustive_solution_search_scenario_not_evidence

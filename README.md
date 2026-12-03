@@ -18,7 +18,7 @@ A reproducible computational biology framework investigating the structural biop
 
 A tested, evidence-graded scenario simulator covering **every major IHD solution
 pathway** — 47 therapies, 19 populations, 48 published trial anchors — lives in
-`src/ihd_solutions/`, with data in `data/solutions/` and 783 tests in `tests/`.
+`src/ihd_solutions/`, with data in `data/solutions/` and 805 tests in `tests/`.
 
 ```bash
 pip install -r requirements-dev.txt
@@ -26,7 +26,7 @@ python run_solutions.py validate      # registry + estimand + data-intake schema
 python run_solutions.py estimands     # list proposed outcome definitions and blocked scopes
 python run_solutions.py endgame       # generate roadmap status and evidence blockers
 python run_solutions.py simulate      # 6 populations x 337 regimens x 3 modes -> results/solutions/
-pytest -q                             # full automated test suite (currently 1,393 tests on this branch)
+pytest -q                             # full automated test suite (currently 1,415 tests on this branch)
 ```
 
 Pathways covered: LDL/ApoB lowering (statins, ezetimibe, bempedoic acid, PCSK9
@@ -65,6 +65,41 @@ labelled as such and never used as a treatment effect.
 
 📖 **Methods and test strategy: [`docs/solutions_simulation.md`](docs/solutions_simulation.md)**
 🔬 **The 2026 cure search, with sources: [`docs/cure_search_2026.md`](docs/cure_search_2026.md)**
+
+### 🔎 Exhaustive solution search: every regimen, with an upper bound
+
+[`docs/solution_search.md`](docs/solution_search.md) stops asking whether a chosen
+construct works and asks whether **any** regimen in the evidence ledger satisfies all
+five criteria.
+
+```bash
+python run_solutions.py solve          # -> results/solution_search/ (8 artefacts)
+```
+
+It scores **1,007 regimens × 17 clinical IHD populations × 3 credit modes =
+51,357** regimen–population–mode combinations, including every monotherapy and the
+regenerative therapies the event-only pipeline excludes.
+
+**Maximum anywhere: 2 of 5 criteria. In strict credit: 1 of 5. Cures: 0.**
+
+The bound is structural, not a failed search:
+
+- plaque-burden reversal is capped at **0.60** (FLOWPROMOTE) for every agent, below
+  the 0.80 bar, and coverage combines by maximum;
+- myocardial restoration is capped at **0.50** (BioVAT-HF: +3.9 LVEF points,
+  uncontrolled) for every agent, also below 0.80;
+- any combination is untrialled, so randomised proof is **0** by rule. A single agent
+  can carry proof, but then cannot carry durable driver control, restoration or a
+  passing burden score.
+
+Consequently, randomised proof **never co-occurs** with durable driver control or risk
+normalisation anywhere in the search. Fixing one missing criterion buys +1; granting
+all three reaches 5/5 only where driver control and nominal risk already pass
+(15/17 exploratory, 1/17 surrogate, 0/17 strict at the two-add-on budget). A cure
+specification therefore needs a plaque effect scored ≥0.80, a remuscularisation effect
+scored ≥0.80 — on the model's linear-in-score reading, **+6.24 LVEF points (1.6×
+BioVAT-HF)** — and a randomised outcomes trial of that exact regimen. Those are
+experiments, not computations.
 
 ### 🧪 An invented therapy, quarantined: REVERT-1
 
@@ -495,6 +530,7 @@ IHD_Computational_Study/
 │   ├── gap_solutions.md                          # designs + power calculations for the six open gaps
 │   ├── mechanism_recombination.md                # ATLAS-5: mechanism ablation, overlaps, all 64 compositions
 │   ├── revival_correction.md                     # what ATLAS-5 was missing: the control arm, and what it costs
+│   ├── solution_search.md                        # exhaustive search: no cure, and the upper bound
 │   ├── scientific_audit.md                       # provenance, identifiability, verification vs validation
 │   ├── unanswered_questions.md                   # what cannot be answered, and what each gap costs
 │   ├── simulation_frontier.md                    # can simulation pick a winner? no - and why
@@ -509,8 +545,8 @@ IHD_Computational_Study/
 │   ├── trial_anchors.csv            # 48 published effect estimates + tiers + source URLs
 │   ├── therapy_catalog.csv          # 47 therapies: pharmacology, biomarker effects, burden
 │   └── populations.csv              # 19 scenario populations with baseline rates and CIs
-├── src/ihd_solutions/               # Tested simulation package (20 modules)
-├── tests/                           # 783 tests incl. cross-product scientific guards
+├── src/ihd_solutions/               # Tested simulation package (43 modules)
+├── tests/                           # 805 tests incl. cross-product scientific guards
 ├── results/solutions/               # Generated tables, figures, report + SHA-256 manifest
 ├── run_solutions.py                 # CLI entry point (validate / simulate / evaluate / ...)
 ├── pyproject.toml                   # Packaging, pytest, coverage and ruff configuration

@@ -1,0 +1,101 @@
+{
+  "config": {
+    "horizon_years": 5.0,
+    "max_components": null,
+    "max_optional": 2,
+    "modes": [
+      "exploratory",
+      "strict",
+      "surrogate"
+    ],
+    "populations": [
+      "advanced_ischemic_hf",
+      "any_ascvd",
+      "ascvd_ckd_inflammation",
+      "ascvd_high_lpa",
+      "ascvd_high_triglycerides",
+      "ascvd_obesity_no_diabetes",
+      "ascvd_tet2_chip",
+      "hefh_primary",
+      "ischemic_cm_heart_failure",
+      "post_mi_hscrp_high",
+      "post_mi_pci",
+      "refractory_angina_no_option",
+      "secondary_post_mi",
+      "severe_hypertriglyceridaemia",
+      "stable_ccs",
+      "statin_intolerant_ascvd",
+      "t2d_ascvd"
+    ],
+    "reference_risk": 0.0198,
+    "step_days": 30.0,
+    "threshold": 0.8
+  },
+  "disclaimer": "SOLUTION-SEARCH SCENARIO - every regimen is scored in the repository's evidence-graded event model. No regimen here is clinically validated, no combination has been trialled, and no result is a treatment recommendation. The search establishes an upper bound from the encoded evidence; it does not establish that a cure is impossible.",
+  "distance": {
+    "burden_reversal": {
+      "attainable": false,
+      "best": 0.6,
+      "required": 0.8
+    },
+    "durable_driver_control": {
+      "attainable": true,
+      "best": 1.0,
+      "required": 0.8
+    },
+    "myocardial_restoration": {
+      "attainable": false,
+      "best": 0.5,
+      "required": 0.8
+    },
+    "randomised_proof": {
+      "attainable": true,
+      "best": 1.0,
+      "required": 0.8
+    },
+    "risk_normalisation": {
+      "attainable": true,
+      "best": 1.0,
+      "required": 0.8
+    }
+  },
+  "outputs": [
+    "results/solution_search/tables/search_summary.csv",
+    "results/solution_search/tables/population_best.csv",
+    "results/solution_search/tables/criteria_profiles.csv",
+    "results/solution_search/tables/criterion_cooccurrence.csv",
+    "results/solution_search/tables/distance_to_cure.csv",
+    "results/solution_search/tables/uplift_counterfactual.csv",
+    "results/solution_search/reports/solution_report.txt"
+  ],
+  "restoration_lvef_equivalent": {
+    "additional_lvef_points": 2.3400000000000003,
+    "anchor_lvef_points": 3.9,
+    "anchor_score": 0.5,
+    "implied_lvef_points": 6.24,
+    "multiple_of_anchor": 1.6,
+    "target_score": 0.8
+  },
+  "search": {
+    "cures": 0,
+    "incompatible_pairs": [
+      [
+        "durable_driver_control",
+        "randomised_proof"
+      ],
+      [
+        "randomised_proof",
+        "risk_normalisation"
+      ]
+    ],
+    "max_criteria_met": 2,
+    "max_criteria_met_strict": 1,
+    "never_satisfied": [
+      "burden_reversal",
+      "myocardial_restoration"
+    ],
+    "regimens": 1007,
+    "scores_evaluated": 51357
+  },
+  "status": "exhaustive_solution_search_scenario_not_evidence"
+}

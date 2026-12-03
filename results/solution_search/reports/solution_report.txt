@@ -1,0 +1,70 @@
+EXHAUSTIVE SOLUTION SEARCH - every regimen, every population, every criterion
+==============================================================================
+
+SOLUTION-SEARCH SCENARIO - every regimen is scored in the repository's evidence-graded event model. No regimen here is clinically validated, no combination has been trialled, and no result is a treatment recommendation. The search establishes an upper bound from the encoded evidence; it does not establish that a cure is impossible.
+
+Search size: 51,357 regimen-population-mode scores (1,007 regimens x 17 clinical IHD populations x 3 credit modes).
+Non-cohort rows are excluded by default: lifetime_exposure (a genetic scenario whose
+baseline equals the risk reference) and non_ischemic_cardiomyopathy (a diagnostic control).
+
+VERDICT
+-------
+Maximum criteria met anywhere in the search: 2 of 5.
+Maximum in strict credit: 1 of 5.
+Cures (all five criteria): 0.
+
+Why the bound holds (independent of the search):
+  1. Plaque-burden reversal is capped at 0.60 by the best imaging evidence (FLOWPROMOTE); no agent reaches the 0.80 bar.
+  2. Myocardial restoration is capped at 0.50 by the best human graft result (BioVAT-HF); no agent reaches 0.80.
+  3. Any multi-component regimen is an untrialled combination, so randomised proof is zero by rule. A single agent can carry proof, but then cannot carry durable driver control, restoration or a passing burden score.
+  => at most two criteria (durable driver control + risk normalisation) can co-occur, which is what the exhaustive count finds.
+
+Criteria never satisfied anywhere in the search:
+  - burden_reversal
+  - myocardial_restoration
+
+Pairs that are individually attainable but never satisfied together:
+  - durable_driver_control + randomised_proof (0 scores)
+  - randomised_proof + risk_normalisation (0 scores)
+
+DISTANCE TO THE BAR (best score anywhere / required)
+----------------------------------------------------
+  durable_driver_control     1.000 / 0.80  shortfall 0.000  (met)
+  burden_reversal            0.600 / 0.80  shortfall 0.200  (NOT met)
+  myocardial_restoration     0.500 / 0.80  shortfall 0.300  (NOT met)
+  risk_normalisation         1.000 / 0.80  shortfall 0.000  (met)
+  randomised_proof           1.000 / 0.80  shortfall 0.000  (met)
+
+COUNTERFACTUAL: WHAT ONE MISSING ITEM WOULD BUY (never evidence)
+---------------------------------------------------------------
+  exploratory  mean gain: burden +1.00, restoration +1.00, proof +1.00, all three +3.00; populations reaching 5/5 from all three: 15/17
+  strict       mean gain: burden +1.00, restoration +1.00, proof +0.94, all three +2.94; populations reaching 5/5 from all three: 0/17
+  surrogate    mean gain: burden +1.00, restoration +1.00, proof +1.00, all three +3.00; populations reaching 5/5 from all three: 1/17
+
+  Read the strict row with its budget in mind: these regimens add at most two
+  agents to standard care, which is why nominal strict risk normalisation stays
+  below the bar. A larger stack can raise strict risk (the composite reaches
+  0.819 nominally) but cannot move burden reversal or restoration, whose ceilings
+  are properties of the evidence, not of the number of drugs.
+
+
+WHAT A CURE SPECIFICATION WOULD REQUIRE
+---------------------------------------
+  A regimen that keeps durable driver control (one-time PCSK9/ANGPTL3 editing),
+  plus an agent whose plaque-regression evidence scores >= 0.80 (best now 0.60),
+  plus a graft whose remuscularisation evidence scores >= 0.80 (best now 0.50),
+  plus a positive randomised hard-outcome trial of that exact regimen.
+
+  Linear-in-score LVEF reading of the restoration bar: 6.24 points, i.e. +2.34 points over the +3.9 observed (1.60x). This is an evidence-grade scaling, not a dose-response prediction.
+
+CLOSEST IMPLEMENTABLE PACKAGES
+------------------------------
+  exploratory  aspirin_secondary_prevention + canakinumab_tet2_guided + ctx310_angptl3_editing + statin_high_intensity  [2/5; risk 100.0% of excess removed]
+  strict       aspirin_secondary_prevention + bp_intensification + ctx310_angptl3_editing + statin_high_intensity  [1/5; risk 66.1% of excess removed]
+  surrogate    aspirin_secondary_prevention + retatrutide + statin_high_intensity + verve102_base_editing  [2/5; risk 85.5% of excess removed]
+
+VERDICT: no regimen in this evidence space is a cure. The search can prove the
+upper bound, but it cannot supply the missing plaque-regression effect, the missing
+remuscularisation effect, or the missing randomised trial. Those are experiments,
+not computations.
+
