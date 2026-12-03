@@ -1,0 +1,16 @@
+mode,criterion,best_score_in_search,required,shortfall,attainable_in_this_evidence_space,required_over_best,status
+exploratory,durable_driver_control,1.0,0.8,0.0,True,0.8,exhaustive_solution_search_scenario_not_evidence
+exploratory,burden_reversal,0.6,0.8,0.20000000000000007,False,1.3333333333333335,exhaustive_solution_search_scenario_not_evidence
+exploratory,myocardial_restoration,0.5,0.8,0.30000000000000004,False,1.6,exhaustive_solution_search_scenario_not_evidence
+exploratory,risk_normalisation,1.0,0.8,0.0,True,0.8,exhaustive_solution_search_scenario_not_evidence
+exploratory,randomised_proof,1.0,0.8,0.0,True,0.8,exhaustive_solution_search_scenario_not_evidence
+strict,durable_driver_control,1.0,0.8,0.0,True,0.8,exhaustive_solution_search_scenario_not_evidence
+strict,burden_reversal,0.6,0.8,0.20000000000000007,False,1.3333333333333335,exhaustive_solution_search_scenario_not_evidence
+strict,myocardial_restoration,0.5,0.8,0.30000000000000004,False,1.6,exhaustive_solution_search_scenario_not_evidence
+strict,risk_normalisation,0.7400724121691835,0.8,0.05992758783081653,False,1.080975303018209,exhaustive_solution_search_scenario_not_evidence
+strict,randomised_proof,1.0,0.8,0.0,True,0.8,exhaustive_solution_search_scenario_not_evidence
+surrogate,durable_driver_control,1.0,0.8,0.0,True,0.8,exhaustive_solution_search_scenario_not_evidence
+surrogate,burden_reversal,0.6,0.8,0.20000000000000007,False,1.3333333333333335,exhaustive_solution_search_scenario_not_evidence
+surrogate,myocardial_restoration,0.5,0.8,0.30000000000000004,False,1.6,exhaustive_solution_search_scenario_not_evidence
+surrogate,risk_normalisation,0.8548504661251399,0.8,0.0,True,0.9358361862118814,exhaustive_solution_search_scenario_not_evidence
+surrogate,randomised_proof,1.0,0.8,0.0,True,0.8,exhaustive_solution_search_scenario_not_evidence

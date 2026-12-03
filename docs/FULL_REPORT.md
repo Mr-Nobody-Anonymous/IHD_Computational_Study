@@ -49,14 +49,15 @@ this study, because no combination has been trialled.
 | `results/revival/` | 9 |
 | `results/scientific_audit/` | 8 |
 | `results/resolution/` | 9 |
+| `results/solution_search/` | 8 |
 | `results/solutions/` | 34 |
 | `results/tables/` | 10 |
 | `results/upgrade/` | 10 |
 
 **Input registries:** 47 therapies · 48 trial anchors · 19 populations
-**Documentation:** 24 documents (plus this report)
-**Code:** 42 modules in `src/ihd_solutions/`
-**Tests:** 37 test files
+**Documentation:** 25 documents (plus this report)
+**Code:** 43 modules in `src/ihd_solutions/`
+**Tests:** 38 test files
 
 ---
 
@@ -1783,7 +1784,7 @@ clearance and graft mass, not durability; pytest collected a library function na
 
 | Check | Result |
 |---|---|
-| Test suite | **1102 passed** (416 s) |
+| Test suite | **1415 passed** |
 | Coverage of `ihd_solutions` | **98.68%** (`recombine.py` **100%**, `revival.py` **100%**, `atlas4.py` 99%) |
 | Lint (`ruff`) | clean, 68 files formatted |
 | Registry validation | **47 therapies / 48 anchors / 19 populations** |
@@ -1795,6 +1796,7 @@ Every command that regenerates a results tree:
 
 ```bash
 python run_solutions.py run             # evidence-graded pipeline  -> results/solutions/
+python run_solutions.py solve           # exhaustive cure search    -> results/solution_search/
 python run_solutions.py hypothesis      # REVERT-1 (invented)       -> results/hypotheses/
 python run_solutions.py discover        # capability back-calc      -> results/discovery/
 python run_solutions.py composite       # best-of-breed composite   -> results/composite/
@@ -1852,7 +1854,31 @@ credit model, requires **no new biology**, and replaces assumed durability and
 surrogate credit with a randomised effect estimate — precisely the deficiency all
 three audits exposed. Nothing in the invented constructs changes that recommendation.
 
-## I.3 Final statement
+## I.3 The exhaustive search (2026-11-30)
+
+The last computational question this report can settle is whether **any** regimen in
+the evidence ledger satisfies all five criteria. `solution_search.py` enumerates
+**1,007 regimens × 17 clinical IHD populations × 3 credit modes = 51,357** scores,
+including every monotherapy and the regenerative therapies the event-only pipeline
+excludes. The answer is **2 of 5 criteria at most, 1 of 5 in strict credit, 0 cures**.
+
+The bound is structural. Plaque-burden reversal is capped at 0.60 (FLOWPROMOTE) and
+myocardial restoration at 0.50 (BioVAT-HF, +3.9 LVEF points, uncontrolled); coverage
+combines by maximum, so no stack reaches 0.80. Any combination is untrialled, so
+randomised proof is zero by rule, and the monotherapies that carry proof cannot carry
+durable driver control or a passing burden/restoration score. Randomised proof
+therefore never co-occurs with durable driver control or risk normalisation anywhere
+in the search.
+
+A cure specification would need four items: durable driver control (demonstrated in
+principle), a plaque-regression effect scored ≥0.80, a remuscularisation effect scored
+≥0.80 — on the model's linear-in-score reading, +6.24 LVEF points, 1.6× BioVAT-HF —
+and a positive randomised outcomes trial of that exact regimen. The first is biology,
+the second and third are measurements, and the fourth is a trial. None can be
+simulated into existence. Full method and caveats:
+[`solution_search.md`](solution_search.md); artefacts in `results/solution_search/`.
+
+## I.4 Final statement
 
 This study did not find a cure for ischaemic heart disease and does not claim one.
 What it produced is: a validated structural explanation for why small molecules

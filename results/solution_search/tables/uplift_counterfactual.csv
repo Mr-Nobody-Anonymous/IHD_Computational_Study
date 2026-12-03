@@ -1,0 +1,52 @@
+population_id,mode,regimen,criteria_met_now,criteria_if_burden_fixed,criteria_if_restoration_fixed,criteria_if_proof_granted,criteria_if_all_three,gain_from_burden,gain_from_restoration,gain_from_proof,gain_from_all_three,status
+advanced_ischemic_hf,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + smoking_cessation + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+advanced_ischemic_hf,strict,ctx310_angptl3_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+advanced_ischemic_hf,surrogate,ctx310_angptl3_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+any_ascvd,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+any_ascvd,strict,aspirin_secondary_prevention + bp_intensification + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+any_ascvd,surrogate,aspirin_secondary_prevention + retatrutide + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_ckd_inflammation,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_ckd_inflammation,strict,aspirin_secondary_prevention + bp_intensification + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_ckd_inflammation,surrogate,aspirin_secondary_prevention + retatrutide + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_high_lpa,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_high_lpa,strict,aspirin_secondary_prevention + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_high_lpa,surrogate,alirocumab + aspirin_secondary_prevention + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_high_triglycerides,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_high_triglycerides,strict,aspirin_secondary_prevention + ctx310_angptl3_editing + icosapent_ethyl + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_high_triglycerides,surrogate,aspirin_secondary_prevention + icosapent_ethyl + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_obesity_no_diabetes,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_obesity_no_diabetes,strict,aspirin_secondary_prevention + ctx310_angptl3_editing + semaglutide_2_4mg + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_obesity_no_diabetes,surrogate,aspirin_secondary_prevention + retatrutide + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_tet2_chip,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_tet2_chip,strict,ctx310_angptl3_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ascvd_tet2_chip,surrogate,ctx310_angptl3_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+hefh_primary,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + ctx310_angptl3_editing + statin_high_intensity,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+hefh_primary,strict,aspirin_secondary_prevention + bp_intensification + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+hefh_primary,surrogate,aspirin_secondary_prevention + retatrutide + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ischemic_cm_heart_failure,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + smoking_cessation + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+ischemic_cm_heart_failure,strict,bp_intensification,1,2,2,1,3,1,1,0,2,exhaustive_solution_search_scenario_not_evidence
+ischemic_cm_heart_failure,surrogate,aspirin_secondary_prevention + ctx310_angptl3_editing + retatrutide + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+post_mi_hscrp_high,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+post_mi_hscrp_high,strict,aspirin_secondary_prevention + bp_intensification + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+post_mi_hscrp_high,surrogate,aspirin_secondary_prevention + retatrutide + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+post_mi_pci,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+post_mi_pci,strict,alirocumab + aspirin_secondary_prevention + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+post_mi_pci,surrogate,alirocumab + aspirin_secondary_prevention + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+refractory_angina_no_option,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+refractory_angina_no_option,strict,ctx310_angptl3_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+refractory_angina_no_option,surrogate,ctx310_angptl3_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+secondary_post_mi,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+secondary_post_mi,strict,aspirin_secondary_prevention + colchicine + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+secondary_post_mi,surrogate,aspirin_secondary_prevention + colchicine + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+severe_hypertriglyceridaemia,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+severe_hypertriglyceridaemia,strict,ctx310_angptl3_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+severe_hypertriglyceridaemia,surrogate,ctx310_angptl3_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+stable_ccs,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+stable_ccs,strict,aspirin_secondary_prevention + colchicine + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+stable_ccs,surrogate,aspirin_secondary_prevention + colchicine + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+statin_intolerant_ascvd,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+statin_intolerant_ascvd,strict,aspirin_secondary_prevention + bp_intensification + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+statin_intolerant_ascvd,surrogate,aspirin_secondary_prevention + retatrutide + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+t2d_ascvd,exploratory,aspirin_secondary_prevention + canakinumab_tet2_guided + statin_high_intensity + verve102_base_editing,2,3,3,3,5,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+t2d_ascvd,strict,aspirin_secondary_prevention + bp_intensification + ctx310_angptl3_editing + statin_high_intensity,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence
+t2d_ascvd,surrogate,aspirin_secondary_prevention + retatrutide + statin_high_intensity + verve102_base_editing,1,2,2,2,4,1,1,1,3,exhaustive_solution_search_scenario_not_evidence

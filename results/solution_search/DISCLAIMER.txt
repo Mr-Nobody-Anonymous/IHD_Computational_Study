@@ -1,0 +1,1 @@
+SOLUTION-SEARCH SCENARIO - every regimen is scored in the repository's evidence-graded event model. No regimen here is clinically validated, no combination has been trialled, and no result is a treatment recommendation. The search establishes an upper bound from the encoded evidence; it does not establish that a cure is impossible.
