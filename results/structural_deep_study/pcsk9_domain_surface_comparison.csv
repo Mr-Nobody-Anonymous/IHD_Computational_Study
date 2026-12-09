@@ -1,0 +1,6 @@
+pdb_id,resolution_A,partner_label,has_chrd_in_construct,chrd_residues_modeled,egfa_shell_voxels,egfa_mean_enclosure_frac,egfa_p90_enclosure_frac,egfa_mean_depth_A,egfa_max_depth_A,egfa_enclosed_volume_A3,n_pockets_ge_min_vol,top_pocket_volume_A3,prodomain_cat_max_vol_A3,prodomain_cat_max_depth_A,prodomain_cat_mean_enc,chrd_max_vol_A3,chrd_max_depth_A,chrd_mean_enc
+2P4E,1.98,Apo PCSK9,True,210,2067,0.141,0.385,0.24,8.66,66.0,4,1000.0,184.0,6.4,0.805,386.0,14.14,0.904
+3GCX,2.7,LDLR EGF-A (pH 7.4),True,149,1984,0.121,0.385,0.15,4.58,41.0,2,877.0,877.0,15.0,0.825,0.0,0.0,0.0
+3BPS,2.41,LDLR EGF-A,True,150,1954,0.117,0.385,0.16,8.94,29.0,2,819.0,819.0,15.0,0.822,0.0,0.0,0.0
+3P5C,4.2,LDLR Ectodomain,True,212,1969,0.122,0.385,0.18,4.12,55.0,5,885.0,885.0,15.65,0.795,274.0,14.9,0.974
+4NMX,1.85,Pep2-8 Inhibitor (deltaCRD),False,0,2082,0.11,0.308,0.13,8.12,38.0,1,85.0,85.0,5.74,0.764,0.0,0.0,0.0
