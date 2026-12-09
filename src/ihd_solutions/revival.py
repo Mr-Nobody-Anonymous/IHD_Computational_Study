@@ -34,9 +34,11 @@ What the search established, in order of how much it matters:
    "recoverable scar" pool the model draws on is **not reachable by restoring
    perfusion**, which is what the hibernation hypothesis assumed.
 
-5. **Transmurality, not viability, decides recovery.** Segments with no late
-   gadolinium enhancement recover in 91%; those above 75% transmurality recover in
-   8%. Our population has established scar.
+5. **Transmurality, not viability, decides recovery.** Across pooled primary
+   segment counts (Kim et al., NEJM 2000; Choi/Rim et al., JASE 2006; N = 954
+   segments), segments with no late gadolinium enhancement recover in 78.8%
+   (271/344), 1-50% in 49.4% (174/352), 51-75% in 10.0% (15/150), and above 75%
+   in 4.6% (5/108). Our population has established scar.
 
 The corrections below are applied as subtractions with floors at zero. A correction
 may only ever LOWER an estimate, and a test enforces that.
@@ -113,13 +115,20 @@ LARGEST_HUMAN_OBSERVATION_PP = 6.9
 SURROGATE_R2_MORTALITY = 0.59
 SURROGATE_R2_MORTALITY_HFREF = 0.49
 
+#: Primary segment-level recovery counts (recovered, total) pooled across
+#: Kim et al. (NEJM 2000;343:1445-1453, PMID 11078769, N=804) and
+#: Choi/Rim et al. (JASE 2006;19:1211-1219, PMID 17000359, N=150).
+TRANSMURALITY_SEGMENT_COUNTS = {
+    "no_lge": (271, 344),
+    "lge_1_50": (174, 352),
+    "lge_51_75": (15, 150),
+    "lge_over_75": (5, 108),
+}
+
 #: Functional recovery by transmural extent of late gadolinium enhancement.
-#: Segment-level, pooled across the CMR viability literature.
+#: Computed directly from the verified primary segment counts above (N=954).
 TRANSMURALITY_RECOVERY = {
-    "no_lge": 0.91,
-    "lge_1_50": 0.44,
-    "lge_51_75": 0.43,
-    "lge_over_75": 0.08,
+    band: recovered / total for band, (recovered, total) in TRANSMURALITY_SEGMENT_COUNTS.items()
 }
 
 
@@ -179,10 +188,14 @@ CORRECTIONS = (
     Correction(
         name="transmurality_not_viability_decides_recovery",
         finding=(
-            "segments with no LGE recover in 91%, 51-75% transmurality in 43%, "
-            ">75% in 8% - our population has established scar"
+            "pooled primary segments (N=954): no LGE recovers in 78.8% (271/344), "
+            "1-50% in 49.4% (174/352), 51-75% in 10.0% (15/150), >75% in 4.6% "
+            "(5/108) - our population has established scar"
         ),
-        source="Kim et al., Circulation 2000; AJR 2005 segmental recovery tables",
+        source=(
+            "Kim et al., NEJM 2000;343:1445-1453 (doi:10.1056/NEJM200011163432003); "
+            "Choi/Rim et al., JASE 2006;19:1211-1219 (doi:10.1016/j.echo.2006.04.027)"
+        ),
         effect_on_claim="conditional recovery is a stratification, not a gain",
         charged_as="population definition",
     ),

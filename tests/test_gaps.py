@@ -95,19 +95,18 @@ def test_summary_names_external_validation_as_the_first_thing_to_build():
 
 def test_the_viability_table_defect_is_detected_not_papered_over():
     defect = G.transmurality_reviewer_check()
-    assert defect["contradiction_detected"] is True
-    assert defect["status"] == "OPEN_DEFECT_IN_THIS_STUDY"
-    # 0.44 -> 0.43 across the mid-wall boundary is a 0.01 step against a 0.091 floor.
-    assert defect["step_across_midwall"] == pytest.approx(0.01, abs=1e-12)
-    assert defect["step_across_midwall"] < defect["step_required_exceeds"]
+    assert defect["contradiction_detected"] is False
+    assert defect["status"] == "REPAIRED_FROM_PRIMARY_SEGMENT_COUNTS"
+    # Pooled Kim 2000 + Choi 2006 (N=954): 174/352 (0.4943) -> 15/150 (0.1000).
+    assert defect["step_across_midwall"] == pytest.approx(174 / 352 - 15 / 150, abs=1e-12)
+    assert defect["step_across_midwall"] > defect["step_required_exceeds"]
 
 
 def test_the_defect_names_the_direction_of_repair_not_a_new_number():
     defect = G.transmurality_reviewer_check()
-    assert "LOWER" in defect["required_direction_of_repair"]
-    # It must not supply replacement values - that would be invention.
+    assert "REPAIRED" in defect["required_direction_of_repair"]
     assert "recovery_51_75" in defect
-    assert defect["recovery_51_75"] == pytest.approx(0.43)
+    assert defect["recovery_51_75"] == pytest.approx(15 / 150)
 
 
 def test_the_defect_says_who_it_flatters():

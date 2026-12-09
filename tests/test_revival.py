@@ -317,8 +317,10 @@ def test_stratification_claims_no_population_gain():
 
 def test_transmural_bands_match_the_published_recovery_rates():
     table = R.transmurality_stratification().set_index("transmurality_band")
-    assert float(table.loc["no_lge", "conditional_recovery"]) == pytest.approx(0.91)
-    assert float(table.loc["lge_over_75", "conditional_recovery"]) == pytest.approx(0.08)
+    assert float(table.loc["no_lge", "conditional_recovery"]) == pytest.approx(271 / 344)
+    assert float(table.loc["lge_1_50", "conditional_recovery"]) == pytest.approx(174 / 352)
+    assert float(table.loc["lge_51_75", "conditional_recovery"]) == pytest.approx(15 / 150)
+    assert float(table.loc["lge_over_75", "conditional_recovery"]) == pytest.approx(5 / 108)
 
 
 def test_stratification_is_labelled_a_stratification():

@@ -182,8 +182,11 @@ def transmurality_reviewer_check() -> dict[str, object]:
     healthy = TRANSMURALITY_RECOVERY["no_lge"]
     step = abs(high_band - low_band)
     tolerance = REVIEWER_CHECK_BAND_TOLERANCE * healthy
+    contradiction = bool(step < tolerance)
     return {
-        "status": "OPEN_DEFECT_IN_THIS_STUDY",
+        "status": (
+            "OPEN_DEFECT_IN_THIS_STUDY" if contradiction else "REPAIRED_FROM_PRIMARY_SEGMENT_COUNTS"
+        ),
         "table_name": "revival.TRANSMURALITY_RECOVERY",
         "recovery_at_no_lge": healthy,
         "recovery_1_50": low_band,
@@ -192,16 +195,21 @@ def transmurality_reviewer_check() -> dict[str, object]:
         "step_across_midwall": step,
         "step_required_exceeds": tolerance,
         "midwall_is_half_thickness": MIDWALL_TRANSMURALITY,
-        "contradiction_detected": bool(step < tolerance),
+        "contradiction_detected": contradiction,
         "ratio_51_75_to_1_50": high_band / low_band,
         "ratio_healthy_to_51_75": healthy / high_band,
         "required_direction_of_repair": (
             "LOWER the 51-75% band, which crosses the mid-wall boundary and cannot share a "
             "value with the sub-50% band"
+            if contradiction
+            else "REPAIRED: lowered 51-75% band from mis-assigned 0.43 (1-75% pooled) to "
+            f"{high_band:.3f} using primary segment counts (Kim 2000; Choi 2006)"
         ),
         "repair_blocked_by": (
             "the source is a pooled segment-level estimate; assigning corrected band "
             "values without the underlying segment counts would be invention"
+            if contradiction
+            else "none - primary segment-level counts (N=954 across Kim 2000 & Choi 2006) applied"
         ),
         "who_this_flatters": (
             "the intervention, wherever the eligible population is described as having "
@@ -861,16 +869,16 @@ def gap_register() -> pd.DataFrame:
             question="Is the viability table monotone in scar burden, as physiology requires?",
             gap_class="analytic",
             why_closed=(
-                "OPEN DEFECT: recovery moves 0.44 -> 0.43 across the mid-wall boundary "
-                "while scoring 0.91 at zero scar, so 75% scar looks recoverable"
+                "REPAIRED from primary segment counts (Kim 2000 + Choi 2006, N=954): "
+                "recovery drops 0.494 (1-50%) -> 0.100 (51-75%) across mid-wall"
             ),
             cost=(
-                "flatters the intervention wherever the selected population is described as "
-                "having recoverable substrate"
+                "prior 0.44 -> 0.43 defect flattered recoverable substrate; repaired step "
+                "across mid-wall is 0.394"
             ),
             cost_value=float(transmurality_reviewer_check()["step_across_midwall"]),
             cost_units="recovery change across the mid-wall boundary",
-            closes_with="the segment counts behind the pooled estimate, or the source table",
+            closes_with="primary segment counts (N=954) now applied in revival.TRANSMURALITY_RECOVERY",
         ),
     ]
     frame = pd.DataFrame([gap.__dict__ for gap in gaps])
