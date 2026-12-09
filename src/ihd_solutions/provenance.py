@@ -1236,6 +1236,25 @@ REGISTRY: dict[str, Provenance] = {
         "signal quality when no viability reporter is present",
         "definitional",
     ),
+    # ------------------------------------------------------- external validation
+    "PROBABILITY_CLIP_EPSILON": Provenance(
+        1e-9,
+        "probability",
+        "estimated",
+        "arithmetic",
+        "none",
+        "numerical clamp away from 0 and 1 before logit transformation in external calibration",
+        "pure numerical guard; never alters fitted parameters",
+    ),
+    "MIN_LOGIT_SPREAD": Provenance(
+        1e-6,
+        "logit units",
+        "estimated",
+        "arithmetic",
+        "none",
+        "minimum standard deviation of predicted logits required before estimating a calibration slope",
+        "guards against singular regression when predictions do not vary across studies",
+    ),
 }
 
 

@@ -30,6 +30,8 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
+from ihd_solutions.units import trapz_cumulative
+
 #: The legacy rates, transcribed exactly from src/04_immune_cytokine_network.py.
 LEGACY_RATES: dict[str, float] = {
     "k_nfkb_act": 0.08,
@@ -78,7 +80,7 @@ class CytokineTrajectory:
 
     def auc(self, name: str) -> float:
         values = self.species[name]
-        return float(np.trapezoid(values, self.time))
+        return float(trapz_cumulative(values, self.time)[-1])
 
     def summary(self, name: str = OBSERVABLE, kind: str = "final") -> float:
         return self.final(name) if kind == "final" else self.auc(name)

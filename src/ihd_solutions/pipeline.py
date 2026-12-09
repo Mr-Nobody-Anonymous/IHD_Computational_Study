@@ -40,7 +40,7 @@ from ihd_solutions.portfolio import (
 )
 from ihd_solutions.risk import decisions_frame, simulate_events
 from ihd_solutions.uncertainty import monte_carlo_regimen, rank_stability, tornado
-from ihd_solutions.units import DAYS_PER_YEAR, require_positive, time_grid
+from ihd_solutions.units import DAYS_PER_YEAR, require_positive, time_grid, trapz_cumulative
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "results" / "solutions"
@@ -648,7 +648,7 @@ def _editing_grid() -> pd.DataFrame:
     for scenario_id, group in combined.groupby("scenario_id", sort=True):
         years = group["year"].to_numpy()
         reduction = group["ldl_reduction_pct"].to_numpy() / 100.0
-        mean_reduction = float(np.trapezoid(reduction, years) / (years[-1] - years[0]))
+        mean_reduction = float(trapz_cumulative(reduction, years)[-1] / (years[-1] - years[0]))
         rows.append(
             {
                 "scenario_id": scenario_id,

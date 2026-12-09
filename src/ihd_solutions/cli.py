@@ -223,6 +223,11 @@ def build_parser() -> argparse.ArgumentParser:
         "endgame", help="write the staged IHD roadmap status and evidence blockers"
     )
     endgame.add_argument("--output", type=Path, default=Path("results/endgame/endgame_report.md"))
+    ext_val = subparsers.add_parser(
+        "external-validate",
+        help="run leak-checked external validation on held-out published trials and time courses",
+    )
+    ext_val.add_argument("--output-dir", type=Path, default=Path("results/external_validation"))
     subparsers.add_parser("validate", help="validate all input registries and exit")
     return parser
 
@@ -580,6 +585,14 @@ def _dispatch(args: argparse.Namespace) -> int:
         write_evidence_review_queue(queue_path, anchors)
         print(f"Wrote roadmap status report: {report_path}")
         print(f"Wrote pending source-review queue: {queue_path}")
+        return 0
+    if args.command == "external-validate":
+        from ihd_solutions.external_validation import write_external_validation_report
+
+        summary = write_external_validation_report(args.output_dir)
+        for key, value in summary.items():
+            print(f"{key}: {value}")
+        print((args.output_dir / "external_validation_report.txt").read_text(encoding="utf-8"))
         return 0
     if args.command == "validate":
         catalog = load_catalog()

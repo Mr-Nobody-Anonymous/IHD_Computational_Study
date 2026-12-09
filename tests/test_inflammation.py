@@ -6,14 +6,21 @@ import numpy as np
 import pytest
 
 from ihd_solutions.inflammation import (
+    SEPARATED_STATE_NAMES,
     STATE_NAMES,
     UNTREATED,
     InflammationParameters,
     InflammatoryIntervention,
+    SeparatedCascadeParameters,
+    evaluate_time_course_trajectory,
     initial_state,
     intervention_for,
+    separated_initial_state,
+    separated_steady_state,
     simulate_inflammation,
+    simulate_separated_cascade,
     steady_state,
+    verify_ldl_nfkb_separation,
     with_parameters,
 )
 
@@ -118,4 +125,58 @@ def test_parameter_and_intervention_validation():
         InflammationParameters(crp_decay=0.0)
     with pytest.raises(ValueError):
         InflammatoryIntervention("x", il1_inhibition=1.0)
+    with pytest.raises(ValueError):
+        InflammatoryIntervention("x", nfkb_inhibition=1.0)
+    with pytest.raises(ValueError):
+        SeparatedCascadeParameters(nfkb_decay=0.0)
     assert initial_state().shape == (len(STATE_NAMES),)
+    assert separated_initial_state().shape == (len(SEPARATED_STATE_NAMES),)
+
+
+def test_separated_cascade_converges_to_analytic_equilibrium():
+    for intervention in (
+        UNTREATED,
+        InflammatoryIntervention("ldl", oxldl_reduction=0.5),
+        InflammatoryIntervention("nfkb", nfkb_inhibition=0.5),
+    ):
+        frame = simulate_separated_cascade(intervention, days=4000.0, step_days=1.0)
+        final = frame.iloc[-1][list(SEPARATED_STATE_NAMES)].to_numpy(dtype=float)
+        assert np.allclose(final, separated_steady_state(intervention=intervention), rtol=1e-6)
+
+
+def test_ldl_lowering_and_nfkb_inhibition_are_structurally_distinguishable():
+    report = verify_ldl_nfkb_separation(step=0.5)
+    assert report["status"] == "STRUCTURALLY_DISTINGUISHABLE"
+    assert report["distinguishable"] is True
+    assert report["identical_to_machine_precision"] is False
+    assert report["hscrp_terminal_diff"] > 0.5
+    assert abs(report["hscrp_time_course_sensitivity_corr"]) < 0.95
+    assert abs(report["multispecies_sensitivity_corr"]) < 0.95
+    # Even when steady-state hsCRP is matched exactly, transient hsCRP(t) and MMP diverge.
+    assert report["matched_hscrp_transient_max_diff"] > 0.5
+    assert report["matched_mmp_steady_state_diff"] > 0.5
+
+
+def test_evaluate_time_course_trajectory_aligns_and_rejects_bad_inputs():
+    sim = simulate_separated_cascade(
+        InflammatoryIntervention("colchicine", nlrp3_inhibition=0.3, mmp_suppression=0.2),
+        days=60.0,
+        step_days=0.25,
+        start_at_equilibrium=True,
+    )
+    days = [0.0, 7.0, 14.0, 28.0]
+    obs = [3.0, 2.5, 2.1, 1.9]
+    aligned = evaluate_time_course_trajectory(sim, days, obs, species="hsCRP")
+    assert list(aligned.columns) == [
+        "day",
+        "species",
+        "observed",
+        "predicted",
+        "residual",
+        "abs_error",
+    ]
+    assert aligned["predicted"].iloc[0] == pytest.approx(3.0)
+    with pytest.raises(ValueError, match="outside simulated range"):
+        evaluate_time_course_trajectory(sim, [0.0, 100.0], [3.0, 2.0], species="hsCRP")
+    with pytest.raises(ValueError, match="not present"):
+        evaluate_time_course_trajectory(sim, [0.0, 7.0], [3.0, 2.0], species="missing")
